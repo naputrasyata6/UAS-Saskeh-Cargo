@@ -131,6 +131,30 @@ On container startup, `docker/start.sh` automatically runs `php artisan migrate 
 
 ---
 
+## Database Design & ERD
+
+The MySQL schema models users, carriers, locations, vessels, shipments, line items, append-only tracking events, exceptions, notifications, and audit logs. See the full cardinality and design decisions in [docs/ERD.md](docs/ERD.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+
+```mermaid
+erDiagram
+    USERS ||--o{ SHIPMENTS : "owns / creates"
+    CARRIERS ||--o{ SHIPMENTS : "carries"
+    VESSELS ||--o{ SHIPMENTS : "carries (optional)"
+    VESSELS ||--o{ VESSEL_POSITIONS : "logs"
+    LOCATIONS ||--o{ SHIPMENTS : "origin / destination"
+    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "contains"
+    SHIPMENTS ||--o{ TRACKING_EVENTS : "records"
+    LOCATIONS ||--o{ TRACKING_EVENTS : "checkpoint"
+    USERS ||--o{ TRACKING_EVENTS : "logs"
+    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "experiences"
+    USERS ||--o{ SHIPMENT_EXCEPTIONS : "reports / resolves"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    SHIPMENTS ||--o{ NOTIFICATIONS : "triggers"
+    USERS ||--o{ AUDIT_LOGS : "performs"
+```
+
+---
+
 ## Technical Documentation
 
 - [Entity Relationship Diagram (ERD)](docs/ERD.md)

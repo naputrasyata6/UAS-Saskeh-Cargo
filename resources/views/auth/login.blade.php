@@ -41,17 +41,17 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
+        <form id="login-form" method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-semibold text-[#153E75] uppercase tracking-wider mb-1.5">Email Address</label>
-                <input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="you@saskehcargo.com"
+                <input id="login-email" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="you@saskehcargo.com"
                        class="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FA] border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-[#153E75]">
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-[#153E75] uppercase tracking-wider mb-1.5">Password</label>
-                <input type="password" name="password" required placeholder="••••••••"
+                <input id="login-password" type="password" name="password" required placeholder="••••••••"
                        class="w-full px-4 py-2.5 rounded-xl bg-[#F5F7FA] border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-[#153E75]">
             </div>
 
@@ -71,9 +71,9 @@
         <div class="mt-6 pt-5 border-t border-slate-100">
             <p class="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2.5 text-center">Quick Demo Access</p>
             <div class="grid grid-cols-3 gap-2">
-                <a href="{{ route('login.quick', 'admin') }}" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Admin</a>
-                <a href="{{ route('login.quick', 'operator') }}" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Operator</a>
-                <a href="{{ route('login.quick', 'customer') }}" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Customer</a>
+                <button type="button" onclick="quickDemoLogin('admin@saskehcargo.com')" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Admin</button>
+                <button type="button" onclick="quickDemoLogin('operator@saskehcargo.com')" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Operator</button>
+                <button type="button" onclick="quickDemoLogin('customer@saskehcargo.com')" class="text-center py-2 px-2 rounded-xl bg-[#EAF2FB] hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition">Customer</button>
             </div>
         </div>
 
@@ -83,6 +83,13 @@
     </div>
 </div>
 
-<script>if (window.lucide) lucide.createIcons();</script>
+<script>
+    function quickDemoLogin(email) {
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').value = 'password';
+        document.getElementById('login-form').submit();
+    }
+    if (window.lucide) lucide.createIcons();
+</script>
 </body>
 </html>
